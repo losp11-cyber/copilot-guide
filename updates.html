@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Microsoft Copilot 月次アップデート</title>
+<title>Microsoft Copilot 月次アップデート・Roadmap 先行ウォッチ</title>
 <script>
   (() => {
     const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -120,6 +120,7 @@ header.hero { text-align: center; padding: 20px 10px 8px; }
 .u-chip { font-size:0.72rem; font-weight:600; padding: 2px 9px; border-radius:999px; background: var(--cp-surface-soft); border:1px solid var(--cp-border); color: var(--cp-text-soft); }
 .u-chip.ga { color: var(--cp-success); border-color: var(--cp-success); }
 .u-chip.preview { color: var(--cp-warning); border-color: var(--cp-warning); }
+.u-chip.frontier { color: var(--cp-link); border-color: var(--cp-link); }
 
 .post-source { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--cp-border); font-size: 0.86rem; }
 .post-source a { color: var(--cp-link); font-weight: 600; text-decoration: none; }
@@ -142,16 +143,16 @@ footer.foot p { margin-bottom: 4px; }
   </div>
 
   <header class="hero">
-    <span class="eyebrow">Monthly Update</span>
-    <h1 data-i18n="h1">Microsoft Copilot 月次アップデート</h1>
-    <p class="sub" data-i18n="sub">Microsoft 365 Copilot の毎月の新機能・強化点を、営業目線でピックアップして要約します。各回に公式ブログへのリンクを付けています。</p>
+    <span class="eyebrow">Monthly Updates / Roadmap Watch</span>
+    <h1 data-i18n="h1">Microsoft Copilot 月次アップデート・Roadmap 先行ウォッチ</h1>
+    <p class="sub" data-i18n="sub">月次ブログの新機能まとめと、Roadmap に掲載された情報を分けて紹介します。営業向けの要約と出典を掲載し、一般提供・プレビュー・Frontier を区別しています。</p>
   </header>
 
   <div class="posts" id="posts"></div>
 
   <footer class="foot">
-    <p data-i18n="foot1">Microsoft Copilot 月次アップデート</p>
-    <p data-i18n="foot2">© Microsoft. 公開情報に基づく参考まとめです。正式な内容・提供状況は各公式ブログをご確認ください。</p>
+    <p data-i18n="foot1">Microsoft Copilot 月次アップデート・Roadmap 先行ウォッチ</p>
+    <p data-i18n="foot2">© Microsoft. 公開情報に基づく参考まとめです。正式な内容・提供状況は各項目の公式出典をご確認ください。</p>
   </footer>
 
 </div>
@@ -159,6 +160,54 @@ footer.foot p { margin-bottom: 4px; }
 <script>
 // 新しい月を配列の先頭に追加していく（新しい順に表示）
 const POSTS = [
+  {
+    date: "Roadmap 確認日: 2026年12月3日",
+    title: "Roadmap 先行ウォッチ — 前回確認以降の掲載情報",
+    lead: "9月27日の既読タイトルと比較した差分 26 見出しを、重複する機能とページ案内を除いて 19 項目に整理しました。月次ブログのまとめとは別枠です。過去の発表や GA 済み情報も含み、すべてが新機能・GA 前情報という意味ではありません。",
+    source: "https://www.microsoft.com/ja-jp/microsoft-365/roadmap?filters=Microsoft%20365%20Copilot&searchterms=",
+    sourceNote: "2026年12月3日に Roadmap の本文と掲載セクションを確認。日付は発表日または Roadmap の追加・更新日です。日付・提供区分が不明な情報は断定せず、同じページ内で提供区分が異なるものは要確認としています。予定は変更される可能性があるため、導入前に公式情報をご確認ください。",
+    groups: [
+      {
+        tag: "GA / 提供開始",
+        items: [
+          { name: "Copilot for legal（10月15日）", desc: "法務向けスキルで文書・データ・業務フローをつなぎ、人の判断を維持しながら複雑な案件の処理を支援します。", chips: ["GA", "法務"] },
+          { name: "Dynamics 365 のエージェント型 ERP（9月23日）", desc: "財務・サプライ チェーン・コマース・人事などで、アプリの境界を越えて AI エージェントを活用できます。", chips: ["GA", "Dynamics 365"] },
+          { name: "Claude Opus 5.5 / GPT-6 Sol（9月22日）", desc: "Microsoft 365 Copilot のモデル選択肢が拡大。Work IQ による業務コンテキストを使いながら、作業に合うモデルを選べます。", chips: ["GA", "Microsoft 365 Copilot"] },
+          { name: "GPT-6 Astra（9月4日）", desc: "Copilot Cowork と Copilot Studio への展開を開始。大規模で複雑な作業に対応するモデルの選択肢が追加されました。", chips: ["GA", "展開開始", "Cowork / Studio"] },
+          { name: "Claude Fable 5.2（11月11日）", desc: "Copilot Cowork と Copilot Studio の対象ユーザー向けに提供を開始。複雑なタスクに合わせてモデルを選べます。", chips: ["GA", "対象ユーザー限定", "Cowork / Studio"] },
+          { name: "Teams 電話エージェント（日付記載なし）", desc: "電話での問い合わせや対応可能な予約管理を自動化し、必要な支援につなげます。Roadmap の「一般提供中」セクションに掲載されています。", chips: ["GA", "Teams 電話"] },
+          { name: "Copilot in SharePoint（日付記載なし）", desc: "自然な言葉で社内情報の検索・コンテンツの作成や整理・ワークフローの実行を支援します。「一般提供中」セクションに掲載されています。", chips: ["GA", "SharePoint"] }
+        ]
+      },
+      {
+        tag: "Frontier / 早期アクセス",
+        items: [
+          { name: "Home / Code / Autopilot（9月25日）", desc: "アイデアの具体化からソリューション構築、プロアクティブなパーソナル エージェントによる日常業務の自動化までを支援します。", chips: ["Frontier", "Microsoft Copilot"] },
+          { name: "Agent 365 Business Analytics（11月17日）", desc: "AI の支出・利用状況・価値をまとめて把握し、次の投資判断に活用できます。ページの「Frontier Public」表記に基づく早期アクセスです。", chips: ["Frontier", "Agent 365"] },
+          { name: "Ignite 2026 の Copilot Cowork 更新（11月17日）", desc: "Work IQ に基づくタスク提案やサブエージェントによる並列処理で、複雑な業務を支援します。プラグイン・スキル・ブランド キットとの統合も強化されています。", chips: ["Frontier", "Copilot Cowork"] }
+        ]
+      },
+      {
+        tag: "Preview / 近日公開",
+        items: [
+          { name: "Copilot Studio のアプリ・エージェント拡張（10月7日）", desc: "アプリ・ワークフロー・エージェントを一元化し、ナレッジとガバナンスを強化するパブリック プレビューです。", chips: ["Preview", "Copilot Studio"] },
+          { name: "Copilot for finance（10月29日）", desc: "25 を超える財務スキルとパートナー製プラグインで、会計や資本市場などの業務を支援するパブリック プレビューです。", chips: ["Preview", "財務"] },
+          { name: "Copilot Studio エージェント用アカウント（日付記載なし）", desc: "専用の Microsoft 365 ID・メールボックス・Teams プレゼンスなどで、管理されたエージェントとの共同作業を可能にする予定です。「近日公開の機能」セクションに掲載されています。", chips: ["Preview", "近日公開", "Copilot Studio"] },
+          { name: "Cowork / Copilot Studio でのアプリ構築（日付記載なし）", desc: "自然言語で業務アプリを作成し、組織のデータやシステムに接続できるようにする予定です。「近日公開の機能」セクションに掲載されています。", chips: ["Preview", "近日公開", "Cowork / Studio"] },
+          { name: "Purview の Teams 経由の機密データ修正（11月20日更新 / ID 564615）", desc: "SharePoint・OneDrive で検出した機密データについて、Teams で修正を依頼し、対応状況を追跡します。ページには Preview 2026年6月、展開開始 2027年12月と記載されています。", chips: ["Preview", "Microsoft Purview / Teams"] },
+          { name: "Service Agent in Microsoft 365（11月17日追加 / ID 577829）", desc: "企業ナレッジと接続した顧客対応エージェントで、24 時間対応や管理者による監視を支援する予定です。ページには Preview 2026年12月、展開開始 2027年12月と記載されています。", chips: ["Preview", "近日公開", "Microsoft 365"] }
+        ]
+      },
+      {
+        tag: "提供範囲の確認が必要な情報",
+        items: [
+          { name: "Office in Copilot（10月9日 / 別見出しも統合）", desc: "Copilot 内で Word・Excel・PowerPoint の作成・編集・共同作業を支援します。告知は Frontier、「Copilot の Office」は一般提供中セクションに掲載されているため、対象範囲を確認してからご案内ください。", chips: ["Frontier", "GA 表記もあり・対象範囲要確認", "Word / Excel / PowerPoint"] },
+          { name: "Copilot マネージド ランタイム（日付記載なし）", desc: "Microsoft 管理のホスティングや ID、データ アクセス、ライフサイクル管理で業務アプリの運用を支援します。日本語見出しは一般提供中、英語の「Copilot Managed Runtime」は近日公開に掲載されているため、同一範囲の GA と断定できません。", chips: ["提供範囲要確認"] },
+          { name: "Claude モデルの EU データ境界対応（11月5日）", desc: "Microsoft Copilot に搭載された Claude モデルが EU データ境界の対象となることが発表されました。近傍の本文に GA / Preview / Frontier の明記がないため、提供区分は要確認です。", chips: ["提供区分要確認", "Microsoft Copilot"] }
+        ]
+      }
+    ]
+  },
   {
     date: "2026年10月",
     title: "Copilot Home の刷新と Cowork・Office・ガバナンスの強化",
@@ -352,7 +401,7 @@ const POSTS = [
   }
 ];
 
-const chipClass = c => c === "GA" ? "ga" : (c === "Preview" || c === "Frontier") ? "preview" : "";
+const chipClass = c => c === "GA" ? "ga" : c === "Frontier" ? "frontier" : c === "Preview" ? "preview" : "";
 
 // ===== English content (mirrors POSTS) =====
 const EN_POSTS = [
@@ -563,10 +612,10 @@ const UI = { source: { ja: "出典", en: "Source" } };
 // Static UI strings (EN only; JA captured from the DOM on first pass)
 const STATIC = {
   back: `← Back to the product selection guide`,
-  h1: `Microsoft Copilot Monthly Updates`,
-  sub: `A sales-oriented pick and summary of Microsoft 365 Copilot's monthly new features and enhancements. Each entry links to the official blog.`,
-  foot1: `Microsoft Copilot Monthly Updates`,
-  foot2: `A reference summary based on public information. Please confirm the formal details and availability on each official blog.`,
+  h1: `Microsoft Copilot Monthly Updates / Roadmap Watch`,
+  sub: `Monthly blog summaries and Roadmap information are presented separately, with sales-oriented summaries, official sources, and availability labels for GA, Preview, and Frontier.`,
+  foot1: `Microsoft Copilot Monthly Updates / Roadmap Watch`,
+  foot2: `A reference summary based on public information. Please confirm the formal details and availability in each official source.`,
 };
 function applyStatic(){
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -626,7 +675,7 @@ function syncThemeBtn(){
 }
 function renderAll(){
   document.documentElement.setAttribute("lang", currentLang);
-  document.title = currentLang==="en" ? "Microsoft Copilot Monthly Updates" : "Microsoft Copilot 月次アップデート";
+  document.title = currentLang==="en" ? "Microsoft Copilot Monthly Updates / Roadmap Watch" : "Microsoft Copilot 月次アップデート・Roadmap 先行ウォッチ";
   renderPosts();
   applyStatic();
   const bl = document.querySelector(".back-link");
