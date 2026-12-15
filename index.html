@@ -333,9 +333,10 @@ table.matrix.lookup td.task { font-weight:600; }
   display:flex; flex-direction:column;
 }
 .case-card.featured { box-shadow: 0 0 0 2px var(--prod, var(--cp-accent)), 0 1px 2px rgba(0,0,0,0.14); }
-.case-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.case-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 .case-co { font-size:1.12rem; font-weight:800; }
 .case-sector { font-size:0.74rem; color: var(--cp-text-soft); white-space:nowrap; }
+.case-date { font-size:0.78rem; color: var(--cp-text-muted); margin-top:8px; }
 .case-prod { display:inline-block; align-self:flex-start; font-size:0.72rem; font-weight:700; letter-spacing:0.03em; color: var(--cp-accent-fg); background: var(--prod, var(--cp-accent)); padding:3px 10px; border-radius:999px; margin:8px 0 10px; }
 .case-use { font-size:0.9rem; color: var(--cp-text); margin-bottom:10px; }
 .case-metrics { list-style:none; display:grid; gap:6px; margin-bottom:12px; }
@@ -621,10 +622,10 @@ table.matrix.lookup td.task { font-weight:600; }
   </section>
 
   <!-- Section 10: Japan customer cases -->
-  <section class="section">
+  <section class="section" id="customer-cases">
     <div class="section-head">
-      <h2 data-i18n="s10_h"><span class="num">10</span>国内導入事例（4製品）</h2>
-      <p data-i18n="s10_p">Microsoft 365 Copilot／Copilot Studio の、公式に公開された日本企業の事例です（出典リンク付き）。</p>
+      <h2 data-i18n="s10_h"><span class="num">10</span>国内導入・活用事例</h2>
+      <p data-i18n="s10_p">Microsoft 365 Copilot とエージェント関連製品の公式国内事例です。新たに追加した先頭の4件は、公開日と対象製品を明記しています（2026年12月15日確認）。</p>
     </div>
     <div class="cases" id="cases"></div>
     <a class="more-cases" href="https://www.microsoft.com/ja-jp/customers/search?q=Copilot&filters=language%3Ajapanese" target="_blank" rel="noopener" data-i18n="more_cases">
@@ -632,9 +633,9 @@ table.matrix.lookup td.task { font-weight:600; }
       <span class="mc-arrow">↗</span>
     </a>
     <div class="price-note" style="margin-top:18px;" data-i18n="cases_note">
-      <div class="pn-title">ℹ️ Copilot Cowork・Microsoft Autopilot の国内事例について</div>
-      <p>Cowork（2026年6月GA）・Autopilot（2026年提供開始）は登場して間もないため、<b>日本企業の公開導入事例は現時点で確認されていません</b>。</p>
-      <p class="disclaimer">※ 掲載事例はすべてMicrosoft公式ブログ・顧客事例ページ等の公開情報に基づく参考情報です（各カードに出典リンク）。数値・利用者数は出典公表時点のもので、最新状況は変動する可能性があります。提案時は必ず出典と最新情報をご確認ください。</p>
+      <div class="pn-title">事例の対象製品・数値の読み方</div>
+      <p>花王は複数製品を組み合わせた基盤・開発の事例で、連携の検証も含みます。シンプレクスは Microsoft 365 E7 / Agent 365 による統制の事例です。<b>今回追加した4件を、M365 Copilot 単独や Copilot Cowork・Microsoft Autopilot の導入実績として一括りにしないでください。</b></p>
+      <p class="disclaimer">※ 各カードに公式出典へのリンクを掲載しています。公開日は記事の日付であり、導入日ではありません。数値は出典に記載された対象範囲・時点の報告で、他社で同じ効果を保証するものではありません。提案時は出典と最新状況をご確認ください。</p>
     </div>
   </section>
 
@@ -732,6 +733,7 @@ const UISTR = {
   scn_win: { ja:"◎ 100点の理由", en:"◎ Why it scores 100" },
   scn_limit: { ja:"△ ここは別製品の領域", en:"△ Where another product fits" },
   case_src: { ja:"公式出典を見る ↗", en:"View official source ↗" },
+  case_published: { ja:"公開日", en:"Published" },
   theme_dark: { ja:"🌙 ダーク", en:"🌙 Dark" },
   theme_light: { ja:"☀️ ライト", en:"☀️ Light" },
   lang_btn: { ja:"🌐 EN", en:"🌐 日本語" },
@@ -1066,6 +1068,25 @@ function renderFaq(){
 
 // Section 8: Japan cases
 const CASES = [
+  { company:"花王", sector:"製造・日用品", prod:"studio", featured:true, published:"2026-12-10",
+    productLabel:"Copilot Studio / Foundry / Fabric ほか",
+    use:"現場の市民開発と、全社のデータ・エージェント基盤を組み合わせて業務変革を推進。M365 Copilot 単独の導入効果を示す事例ではありません。",
+    metrics:["GitHub Copilot＋Code Apps で要望の2日後にモックアップを提示","Copilot Studio から Foundry のエージェントを呼び出す連携は検証中"],
+    src:"https://www.microsoft.com/ja-jp/customers/story/27628-kao-corporation-github-copilot" },
+  { company:"アライドテレシス", sector:"製造・通信機器", prod:"m365", featured:true, published:"2026-11-30",
+    productLabel:"Microsoft Copilot / Copilot Studio",
+    use:"国内全社員に Copilot を展開。既存の Microsoft 365 / SharePoint 基盤とアクセス制御を活かし、研修・アンバサダー制度で定着と現場発のエージェント開発を推進しています。",
+    metrics:["導入から約半年で利用率90％超（記事掲載時点）","約1,000件の AI エージェントを開発（個人用を含む）"],
+    src:"https://www.microsoft.com/ja-jp/customers/story/27681-allied-telesis-microsoft-365" },
+  { company:"シンプレクス", sector:"IT・コンサルティング", prod:"m365", featured:true, published:"2026-11-25",
+    productLabel:"Microsoft 365 E7 / Agent 365",
+    use:"E7 と Agent 365 を導入し、Microsoft 製・サードパーティ製のエージェントの利用状況を一元的に把握。Copilot の利用拡大を支えるガバナンス基盤の事例です。",
+    metrics:["利用開始から約3カ月で約1,000件のクラウド AI エージェントを可視化","接続先の MCP サーバーの利用状況も把握"],
+    src:"https://www.microsoft.com/ja-jp/customers/story/27661-simplex-inc-microsoft-copilot" },
+  { company:"三井化学", sector:"製造・化学", prod:"m365", featured:true, published:"2026-08-13",
+    use:"データのアクセス権の棚卸しとガイドライン整備を経て、M365 Copilot を全社の共通基盤として展開。会議要約・メール・翻訳・資料要約などに活用しています。",
+    metrics:["利用者4,200人超（2026年4月時点）","DAU 68％（2026年4月時点）","利用者1人・1日当たり約40分の業務時間削減（同時点）"],
+    src:"https://www.microsoft.com/ja-jp/customers/story/26949-mitsui-chemicals-microsoft-365-copilot" },
   { company:"参天製薬", sector:"製造・医薬品", prod:"m365", featured:true,
     use:"研究者への全員導入。文献調査・報告書作成に活用し、2025年10月よりグローバル全社展開を決定。",
     metrics:["文献調査が半分以下に短縮","先行約650名で1人あたり年70時間削減","利用率98%"],
@@ -1104,7 +1125,8 @@ function renderCases(){
       <div class="case-co">${c.company}</div>
       <span class="case-sector">${c.sector}</span>
     </div>
-    <span class="case-prod">${p.name}</span>
+    ${c.published ? `<div class="case-date">${UI('case_published')}: <time datetime="${c.published}">${c.published}</time></div>` : ""}
+    <span class="case-prod">${c.productLabel || p.name}</span>
     <p class="case-use">${c.use}</p>
     <ul class="case-metrics">${c.metrics.map(m=>`<li>${m}</li>`).join("")}</ul>
     <a class="case-src" href="${c.src}" target="_blank" rel="noopener">${UI('case_src')}</a>`;
@@ -1327,6 +1349,25 @@ let EN_DATA = {
       a:"Each product operates within M365's tenant boundary and permissions (access rights, sensitivity labels, etc.) and <b>never references data the user can't see</b>. Cowork inserts <b>approval checkpoints</b> before important actions, and Studio/Autopilot are controllable via admin policies. You can start from a limited-scope PoC." },
   ],
   CASES: [
+    { company:"Kao", sector:"Manufacturing / Consumer goods", prod:"studio", featured:true, published:"2026-12-10",
+      productLabel:"Copilot Studio / Foundry / Fabric and more",
+      use:"Combines citizen development with enterprise data and agent platforms to transform work. This is not a standalone M365 Copilot deployment or ROI case.",
+      metrics:["GitHub Copilot + Code Apps: a mockup presented two days after a business request","Calling Foundry agents from Copilot Studio is under validation"],
+      src:"https://www.microsoft.com/ja-jp/customers/story/27628-kao-corporation-github-copilot" },
+    { company:"Allied Telesis", sector:"Manufacturing / Networking", prod:"m365", featured:true, published:"2026-11-30",
+      productLabel:"Microsoft Copilot / Copilot Studio",
+      use:"Rolled Copilot out to all employees in Japan, building on Microsoft 365, SharePoint, and existing access controls. Training and ambassadors support adoption and employee-built agents.",
+      metrics:["Over 90% usage roughly six months after rollout, as reported in the article","About 1,000 AI agents developed, including personal-use agents"],
+      src:"https://www.microsoft.com/ja-jp/customers/story/27681-allied-telesis-microsoft-365" },
+    { company:"Simplex", sector:"IT / Consulting", prod:"m365", featured:true, published:"2026-11-25",
+      productLabel:"Microsoft 365 E7 / Agent 365",
+      use:"Deployed E7 and Agent 365 to centrally view Microsoft and third-party agent usage. A governance foundation supporting broader Copilot adoption.",
+      metrics:["About 1,000 cloud AI agents made visible around three months after adoption","Visibility into connected MCP server usage"],
+      src:"https://www.microsoft.com/ja-jp/customers/story/27661-simplex-inc-microsoft-copilot" },
+    { company:"Mitsui Chemicals", sector:"Manufacturing / Chemicals", prod:"m365", featured:true, published:"2026-08-13",
+      use:"Rolled out M365 Copilot as a shared work platform after reviewing data access permissions and establishing guidelines. Uses include meeting summaries, email, translation, and document summaries.",
+      metrics:["Over 4,200 users as of April 2026","68% DAU as of April 2026","About 40 minutes saved per user per day as of April 2026"],
+      src:"https://www.microsoft.com/ja-jp/customers/story/26949-mitsui-chemicals-microsoft-365-copilot" },
     { company:"Santen Pharmaceutical", sector:"Manufacturing / Pharma", prod:"m365", featured:true,
       use:"Rolled out to all researchers. Used for literature review and report writing; decided global company-wide rollout from October 2025.",
       metrics:["Literature review cut to under half the time","~70 hours/person/year saved across ~650 early users","98% adoption"],
@@ -1388,10 +1429,10 @@ let STATIC = {
   s8_p: `Answers to what IT and legal always check: “Where does the data go? Won't it act on its own? Can we stop it?” <b>Everything here is based on public information (Microsoft official blogs & Learn).</b>`,
   s9_h: `<span class="num">9</span>FAQ & objection handling`,
   s9_p: `Comebacks for the questions and objections that come up most in deals. Click to reveal the answer.`,
-  s10_h: `<span class="num">10</span>Japan customer cases (4 products)`,
-  s10_p: `Officially published cases of Japanese companies for Microsoft 365 Copilot / Copilot Studio (with source links).`,
+  s10_h: `<span class="num">10</span>Japan deployment & adoption cases`,
+  s10_p: `Official Japanese customer cases for Microsoft 365 Copilot and agent-related products. The first four newly added cases show publication dates and the products involved. Checked December 15, 2026.`,
   more_cases: `<span class="mc-text"><b>See more cases</b><br><span class="mc-sub">Search Japanese Copilot customer stories on Microsoft's official site</span></span><span class="mc-arrow">↗</span>`,
-  cases_note: `<div class="pn-title">ℹ️ About Japan cases for Copilot Cowork & Microsoft Autopilot</div><p>Because Cowork (GA June 2026) and Autopilot (2026 availability) are so new, <b>no publicly disclosed Japanese-company cases have been confirmed yet</b>.</p><p class="disclaimer">※ All listed cases are reference information based on public sources such as Microsoft official blogs and customer-story pages (source link on each card). Figures and user counts are as of publication and may change. Always confirm the source and the latest information when proposing.</p>`,
+  cases_note: `<div class="pn-title">How to read products and reported results</div><p>Kao is a multi-product platform and development case that includes integration validation. Simplex is an E7 / Agent 365 governance case. <b>Do not treat all four additions as standalone M365 Copilot, Copilot Cowork, or Microsoft Autopilot deployments.</b></p><p class="disclaimer">Each card links to an official source. Publication dates are article dates, not deployment dates. Figures reflect the scope and period reported in each source, not a guarantee of equivalent results elsewhere. Confirm the source and current status before making a proposal.</p>`,
   foot1: `Microsoft Copilot Product Selection Guide (by business scenario)`,
   foot2: `This site is a reference summary based on public information on the internet (Microsoft official blogs, Microsoft Learn, etc.). Please confirm the latest availability and pricing via official sources.`,
   cmp_body: `<div class="matrix-scroll">
